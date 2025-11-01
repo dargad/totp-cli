@@ -1,0 +1,26 @@
+name: totp-cli
+summary: Simple TOTP (Time-based One-time Password) CLI tool
+description: |
+      This is a simple TOTP (Time-based One-time Password) CLI tool.
+      TOTP is the most common mechanism for 2FA (Two-Factor-Authentication).
+      You can manage and organize your accounts with namespaces and protect
+      your data with a password.
+version: git
+grade: stable
+base: core24
+
+confinement: strict
+
+apps:
+  totp-cli:
+    command: bin/totp-cli
+    environment:
+      TOTP_CLI_CREDENTIAL_FILE: $SNAP_USER_DATA/.config/totp-cli/credentials
+    plugs:
+      - home
+parts:
+  totp-cli:
+    plugin: go
+    source: .
+    build-snaps:
+      - go/latest/stable
